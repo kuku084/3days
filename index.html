@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3 Days of Enchantment ✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Garamond', serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* Custom cursor */
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background: #fff;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            mix-blend-mode: difference;
+            transition: transform 0.15s ease;
+        }
+
+        .cursor-outline {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            mix-blend-mode: difference;
+            transition: all 0.3s ease;
+        }
+
+        /* Animated gradient orbs */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.6;
+            pointer-events: none;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .orb1 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, #ff006e, transparent);
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .orb2 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, #8338ec, transparent);
+            bottom: 20%;
+            right: 15%;
+            animation-delay: 5s;
+        }
+
+        .orb3 {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, #3a86ff, transparent);
+            top: 50%;
+            left: 50%;
+            animation-delay: 10s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(50px, 100px); }
+            50% { transform: translate(-50px, 50px); }
+            75% { transform: translate(30px, -80px); }
+        }
+
+        /* Ripple effect on click */
+        .ripple {
+            position: fixed;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: ripple-effect 1s ease-out forwards;
+        }
+
+        @keyframes ripple-effect {
+            from {
+                width: 0;
+                height: 0;
+                opacity: 1;
+            }
+            to {
+                width: 200px;
+                height: 200px;
+                opacity: 0;
+            }
+        }
+
+        /* Main container with parallax sections */
+        .section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 80px 20px;
+        }
+
+        .content {
+            max-width: 1200px;
+            width: 100%;
+            z-index: 10;
+        }
+
+        /* Section 1: 3D Rotating countdown */
+        .countdown-3d {
+            perspective: 1000px;
+            text-align: center;
+        }
+
+        .number-container {
+            position: relative;
+            display: inline-block;
+            margin: 60px auto;
+        }
+
+        .number-3d {
+            font-size: 20em;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff006e, #8338ec, #3a86ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: rotate3d 10s infinite linear;
+            transform-style: preserve-3d;
+        }
+
+        @keyframes rotate3d {
+            0% { transform: rotateY(0deg) rotateX(0deg); }
+            50% { transform: rotateY(180deg) rotateX(10deg); }
+            100% { transform: rotateY(360deg) rotateX(0deg); }
+        }
+
+        .subtitle-3d {
+            font-size: 2em;
+            margin-top: 30px;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+
+        .countdown-detail {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+
+        .detail-box {
+            text-align: center;
+            position: relative;
+        }
+
+        .detail-number {
+            font-size: 4em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff006e, #8338ec);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .detail-label {
+            font-size: 1.2em;
+            margin-top: 10px;
+            opacity: 0.7;
+            letter-spacing: 3px;
+        }
+
+        /* Section 2: Parallax cards */
+        .cards-parallax {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 80px;
+        }
+
+        .parallax-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 50px 30px;
+            text-align: center;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .parallax-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 0, 110, 0.1), rgba(131, 56, 236, 0.1));
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .parallax-card:hover::before {
+            opacity: 1;
+        }
+
+        .parallax-card:hover {
+            transform: translateY(-30px) scale(1.05);
+            border-color: rgba(255, 0, 110, 0.5);
+            box-shadow: 0 30px 80px rgba(255, 0, 110, 0.3);
+        }
+
+        .card-icon {
+            font-size: 5em;
+            margin-bottom: 25px;
+            filter: drop-shadow(0 0 20px rgba(255, 0, 110, 0.5));
+        }
+
+        .card-title {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #ff006e, #8338ec);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .card-description {
+            font-size: 1.2em;
+            line-height: 1.8;
+            opacity: 0.8;
+        }
+
+        /* Section 3: Infinity animation */
+        .infinity-section {
+            text-align: center;
+        }
+
+        .infinity-symbol {
+            font-size: 15em;
+            display: inline-block;
+            animation: pulse-infinity 3s infinite ease-in-out;
+            background: linear-gradient(45deg, #ff006e, #8338ec, #3a86ff, #ff006e);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: pulse-infinity 3s infinite ease-in-out, gradient-shift 5s infinite;
+        }
+
+        @keyframes pulse-infinity {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .infinity-text {
+            font-size: 2.5em;
+            margin-top: 40px;
+            line-height: 1.8;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Section 4: Interactive triangle */
+        .triangle-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 80px 0;
+            position: relative;
+        }
+
+        .triangle {
+            width: 0;
+            height: 0;
+            border-left: 200px solid transparent;
+            border-right: 200px solid transparent;
+            border-bottom: 350px solid rgba(255, 0, 110, 0.3);
+            position: relative;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            filter: drop-shadow(0 0 40px rgba(255, 0, 110, 0.5));
+        }
+
+        .triangle:hover {
+            transform: scale(1.1) rotate(360deg);
+            border-bottom-color: rgba(131, 56, 236, 0.5);
+        }
+
+        .triangle-content {
+            position: absolute;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            width: 300px;
+        }
+
+        .triangle-title {
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+
+        .triangle-text {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .triangles-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 50px;
+            margin-top: 60px;
+        }
+
+        h1 {
+            font-size: 5em;
+            text-align: center;
+            margin-bottom: 40px;
+            background: linear-gradient(45deg, #ff006e, #8338ec, #3a86ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 5px;
+        }
+
+        .section-intro {
+            font-size: 1.8em;
+            text-align: center;
+            margin-bottom: 60px;
+            opacity: 0.9;
+            line-height: 1.8;
+        }
+
+        /* Scroll indicator */
+        .scroll-hint {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.2em;
+            opacity: 0.6;
+            animation: bounce-hint 2s infinite;
+        }
+
+        @keyframes bounce-hint {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-15px); }
+        }
+
+        @media (max-width: 768px) {
+            .number-3d { font-size: 10em; }
+            .cards-parallax { grid-template-columns: 1fr; }
+            .triangles-grid { grid-template-columns: 1fr; }
+            h1 { font-size: 3em; }
+            .countdown-detail { gap: 30px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom cursor -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- Animated orbs -->
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+
+    <!-- Section 1: Countdown -->
+    <div class="section">
+        <div class="content">
+            <div class="countdown-3d">
+                <div class="number-container">
+                    <div class="number-3d">3</div>
+                </div>
+                <div class="subtitle-3d">Days Remaining</div>
+                
+                <div class="countdown-detail">
+                    <div class="detail-box">
+                        <div class="detail-number" id="hours">00</div>
+                        <div class="detail-label">HOURS</div>
+                    </div>
+                    <div class="detail-box">
+                        <div class="detail-number" id="minutes">00</div>
+                        <div class="detail-label">MINUTES</div>
+                    </div>
+                    <div class="detail-box">
+                        <div class="detail-number" id="seconds">00</div>
+                        <div class="detail-label">SECONDS</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-hint">↓ Scroll to explore ↓</div>
+    </div>
+
+    <!-- Section 2: Three Pillars -->
+    <div class="section">
+        <div class="content">
+            <h1>Three Pillars of Us</h1>
+            <p class="section-intro">The foundation of everything we are together</p>
+            
+            <div class="cards-parallax">
+                <div class="parallax-card">
+                    <div class="card-icon">🌟</div>
+                    <div class="card-title">Trust</div>
+                    <div class="card-description">
+                        The unwavering faith we have in each other, knowing we're safe in our vulnerability
+                    </div>
+                </div>
+                <div class="parallax-card">
+                    <div class="card-icon">💫</div>
+                    <div class="card-title">Growth</div>
+                    <div class="card-description">
+                        How we inspire each other to become better versions of ourselves every day
+                    </div>
+                </div>
+                <div class="parallax-card">
+                    <div class="card-icon">✨</div>
+                    <div class="card-title">Joy</div>
+                    <div class="card-description">
+                        The pure happiness that exists simply because we found each other
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 3: Infinity -->
+    <div class="section">
+        <div class="content">
+            <div class="infinity-section">
+                <h1>Beyond Time</h1>
+                <div class="infinity-symbol">∞</div>
+                <p class="infinity-text">
+                    Three days on a calendar, but our story stretches into infinity. 
+                    Every moment with you adds to an endless collection of reasons why you're everything to me.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 4: Triangle of Love -->
+    <div class="section">
+        <div class="content">
+            <h1>The Triangle of My Heart</h1>
+            <p class="section-intro">Three points that complete the geometry of my love</p>
+            
+            <div class="triangles-grid">
+                <div class="triangle-container">
+                    <div class="triangle">
+                        <div class="triangle-content">
+                            <div class="triangle-title">You</div>
+                            <div class="triangle-text">The center of my universe</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="triangle-container">
+                    <div class="triangle">
+                        <div class="triangle-content">
+                            <div class="triangle-title">Me</div>
+                            <div class="triangle-text">Forever devoted to you</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="triangle-container">
+                    <div class="triangle">
+                        <div class="triangle-content">
+                            <div class="triangle-title">Us</div>
+                            <div class="triangle-text">Something beautiful together</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 5: Final Message -->
+    <div class="section">
+        <div class="content">
+            <div class="infinity-section">
+                <h1>In Three Days...</h1>
+                <p class="infinity-text" style="font-size: 2em; margin-top: 60px;">
+                    We'll celebrate you. But know that my appreciation, my admiration, my love for you—
+                    these aren't confined to a single day. They exist in every breath, in every heartbeat, 
+                    in every moment we share. You are my today, my tomorrow, my always. 💖
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Custom cursor
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+
+        let mouseX = 0, mouseY = 0;
+        let outlineX = 0, outlineY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            cursorDot.style.left = mouseX + 'px';
+            cursorDot.style.top = mouseY + 'px';
+        });
+
+        function animateCursor() {
+            outlineX += (mouseX - outlineX) * 0.1;
+            outlineY += (mouseY - outlineY) * 0.1;
+            cursorOutline.style.left = outlineX + 'px';
+            cursorOutline.style.top = outlineY + 'px';
+            requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        // Ripple effect on click
+        document.addEventListener('click', (e) => {
+            const ripple = document.createElement('div');
+            ripple.className = 'ripple';
+            ripple.style.left = (e.clientX - 100) + 'px';
+            ripple.style.top = (e.clientY - 100) + 'px';
+            document.body.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 1000);
+        });
+
+        // Countdown
+        const targetDate = new Date('November 8, 2025 00:00:00');
+        
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.querySelector('.number-3d').textContent = days;
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Parallax effect on cards
+        const cards = document.querySelectorAll('.parallax-card');
+        
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 10;
+                const rotateY = (centerX - x) / 10;
+                
+                card.style.transform = `translateY(-30px) scale(1.05) perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+            });
+        });
+
+        // Hide scroll hint after scrolling
+        window.addEventListener('scroll', () => {
+            const scrollHint = document.querySelector('.scroll-hint');
+            if (window.scrollY > 100) {
+                scrollHint.style.opacity = '0';
+            } else {
+                scrollHint.style.opacity = '0.6';
+            }
+        });
+    </script>
+</body>
+</html>
